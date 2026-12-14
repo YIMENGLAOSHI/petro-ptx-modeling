@@ -25,7 +25,11 @@ def load():
 def main():
     d=load(); N=20000
     rngs=[
-    ("elec_price_eur_per_MWh",d["elec_price_eur_per_MWh"]["min"],d["elec_price_eur_per_MWh"]["max"]),\n    ("efuel_eff_kWh_per_kg",d["efuel_eff_kWh_per_kg"]["min"],d["efuel_eff_kWh_per_kg"]["max"]),\n    ("electrolyzer_capex_eur_per_kW",d["electrolyzer_capex_eur_per_kW"]["min"],d["electrolyzer_capex_eur_per_kW"]["max"]),\n    ("co2_cost_eur_per_t",d["co2_cost_eur_per_t"]["min"],d["co2_cost_eur_per_t"]["max"]),\n    ]
+    ("elec_price_eur_per_MWh",d["elec_price_eur_per_MWh"]["min"],d["elec_price_eur_per_MWh"]["max"]),
+    ("efuel_eff_kWh_per_kg",d["efuel_eff_kWh_per_kg"]["min"],d["efuel_eff_kWh_per_kg"]["max"]),
+    ("electrolyzer_capex_eur_per_kW",d["electrolyzer_capex_eur_per_kW"]["min"],d["electrolyzer_capex_eur_per_kW"]["max"]),
+    ("co2_cost_eur_per_t",d["co2_cost_eur_per_t"]["min"],d["co2_cost_eur_per_t"]["max"]),
+    ]
     xs=[_f(d,[lo+(hi-lo)*pt[i] for i,(lo,hi) in enumerate(rngs)]) for pt in _pts(N,len(rngs))]
     out={"method":"halton","p10":round(_pct(xs,.10),3),"p50":round(_pct(xs,.50),3),"p90":round(_pct(xs,.90),3),"N":N}
     print(json.dumps(out,ensure_ascii=False,indent=2));return out

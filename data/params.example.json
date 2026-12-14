@@ -34,5 +34,6 @@
   "plant_life_y": 20,
   "discount_rate": 0.08,
   "fixed_opex_frac_of_capex": 0.03,
-  "baseline_fossil_jet_eur_per_kg": 0.5
+  "baseline_fossil_jet_eur_per_kg": 0.5,
+  "baseline_biojet_eur_per_kg": 1.5
 }

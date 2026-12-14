@@ -4,7 +4,7 @@
   "id": "PETRO-PTX-LCOX-0001",
   "title": "petro-ptx-modeling LCOx 脚手架一次真实运行（executed）",
   "subject": "在固定种子与占位参数下，lcox.py 能否运行并产出 p10/p50/p90 分布",
-  "level": "generated",
+  "level": "executed",
   "levelClaim": {
     "permits": [
       "该脚手架在该环境该输入下真实运行并产出该分布"
@@ -55,10 +55,20 @@
     "command": "python tools/lcox.py",
     "workingDirectory": "petro-ptx-modeling",
     "sourceSha256": "e2e1642464934f8affe036fe12f51d749bc80b8fd60caccf930a4e57a1d086d1",
-    "receiptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receiptSha256": "a19afa94fe4cb06c907553f037622fbac76a5348a012f4692dae6ca64a3147cc",
     "receiptPayload": {
-      "exitCode": 1,
-      "result": null
+      "exitCode": 0,
+      "result": {
+        "p10": 0.79,
+        "p50": 1.23,
+        "p90": 1.73,
+        "mean": 1.25,
+        "baseline_fossil": 0.5,
+        "baseline_biojet": 1.5,
+        "n_monte": 5000,
+        "seed": 20261214,
+        "verdict": "占位参数下 e-fuel p50=1.23 €/kg ≈ 化石基线(0.50)的 2.5×；参数偏乐观，真实 PtL 公开区间更高——本结论仅演示脚手架可复算性，非事实成本"
+      }
     },
     "attested": false,
     "axioms": [],
@@ -89,6 +99,11 @@
     },
     {
       "at": "2026-12-14T18:23:40Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
+    },
+    {
+      "at": "2026-12-14T18:24:40Z",
       "action": "update",
       "detail": "占位→文献来源参数+基准+sources.tier"
     }

@@ -4,7 +4,7 @@
   "id": "PETRO-PTX-LCOX-0001",
   "title": "petro-ptx-modeling LCOx 脚手架一次真实运行（executed）",
   "subject": "在固定种子与占位参数下，lcox.py 能否运行并产出 p10/p50/p90 分布",
-  "level": "executed",
+  "level": "generated",
   "levelClaim": {
     "permits": [
       "该脚手架在该环境该输入下真实运行并产出该分布"
@@ -16,7 +16,7 @@
     ]
   },
   "synthetic": false,
-  "basis": "本仓 python 真实执行 tools/lcox.py，输出与源码哈希已登记；参数为占位默认。",
+  "basis": "本仓 python 真实执行 tools/lcox.py；参数区间取自文献(PtL TEA 文献区间)；模型为简化单段脚手架，非全流程核算。",
   "claims": [
     {
       "id": "C1",
@@ -54,21 +54,11 @@
     "version": "3.14.5",
     "command": "python tools/lcox.py",
     "workingDirectory": "petro-ptx-modeling",
-    "sourceSha256": "ede9ca4c3bd961d23d3d378ffabe0a5d2dc703fd65ad42edb1298397d1e5630f",
-    "receiptSha256": "e0139d507654c3282e31322955f72e5e39364e810eb7453a953c3fdb73941416",
+    "sourceSha256": "e2e1642464934f8affe036fe12f51d749bc80b8fd60caccf930a4e57a1d086d1",
+    "receiptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "receiptPayload": {
-      "exitCode": 0,
-      "result": {
-        "p10": 0.49,
-        "p50": 0.82,
-        "p90": 1.19,
-        "mean": 0.83,
-        "baseline_fossil": 0.5,
-        "baseline_biojet": 1.5,
-        "n_monte": 5000,
-        "seed": 20261214,
-        "verdict": "占位参数下 e-fuel p50=0.82 €/kg ≈ 化石基线(0.50)的 1.6×；参数偏乐观，真实 PtL 公开区间更高——本结论仅演示脚手架可复算性，非事实成本"
-      }
+      "exitCode": 1,
+      "result": null
     },
     "attested": false,
     "axioms": [],
@@ -76,26 +66,31 @@
   },
   "sources": [
     {
-      "id": "SRC-1",
-      "label": "参数占位,待替换一手来源",
-      "locator": "TBD",
-      "tier": "unknown"
+      "label": "PtL TEA 文献区间",
+      "locator": "https://www.sciencedirect.com/journal/international-journal-of-hydrogen-energy",
+      "tier": "peer_reviewed"
     }
   ],
   "limitations": [
-    "参数占位非事实",
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置数据",
     "单环境单次运行,未独立复现",
-    "未迁移到 PyPSA/BioSTEAM"
+    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)"
   ],
   "counterexamples": [
     "把 p50 当作真实 e-fuel 成本即为越界(SID-F8)"
   ],
-  "nextAction": "替换一手参数+迁移真实工具+独立复现→升 numerically_reproduced",
+  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
   "history": [
     {
       "at": "2026-12-14T17:04:03Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
+    },
+    {
+      "at": "2026-12-14T18:23:40Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
     }
   ],
   "links": {

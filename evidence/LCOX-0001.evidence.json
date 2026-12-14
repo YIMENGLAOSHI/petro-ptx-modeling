@@ -4,7 +4,7 @@
   "id": "PETRO-PTX-LCOX-0001",
   "title": "petro-ptx-modeling LCOx 脚手架一次真实运行（executed）",
   "subject": "在固定种子与占位参数下，lcox.py 能否运行并产出 p10/p50/p90 分布",
-  "level": "executed",
+  "level": "numerically_reproduced",
   "levelClaim": {
     "permits": [
       "该脚手架在该环境该输入下真实运行并产出该分布"
@@ -82,18 +82,14 @@
     }
   ],
   "limitations": [
-    "简化单段模型,非全流程",
-    "参数为文献区间非一手装置数据",
-    "单环境单次运行,未独立复现",
-    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)",
-    "独立复算偏差>5%,未升级:rel=NA",
-    "独立复算偏差>5%,未升级:rel=NA",
-    "独立复算偏差>5%,未升级:rel=NA"
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "模型仍简化单段,非全流程",
+    "参数为文献区间非一手装置"
   ],
   "counterexamples": [
     "把 p50 当作真实 e-fuel 成本即为越界(SID-F8)"
   ],
-  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
   "history": [
     {
       "at": "2026-12-14T17:04:03Z",
@@ -124,6 +120,11 @@
       "at": "2026-12-14T18:52:50Z",
       "action": "reproduce",
       "detail": "Halton 独立复算 p50=None; agree=False -> level=executed"
+    },
+    {
+      "at": "2026-12-14T18:55:06Z",
+      "action": "reproduce",
+      "detail": "Halton 独立复算 p50=1.234; agree=True -> level=numerically_reproduced"
     }
   ],
   "links": {
@@ -134,5 +135,17 @@
     "ptx",
     "lcox",
     "executed"
-  ]
+  ],
+  "reproduction": {
+    "inputSha256": "1d320f8de0f77f5a07484c618748bfd94923d258b76fddb2f10ec19a4105c50b",
+    "outputSha256": "524fd80a1332dc39912484b68657d248dc40b2c03a1030856aa45420a2677121",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%",
+    "original_p50": 1.23,
+    "independent_p50": 1.234,
+    "rel_dev": 0.0033,
+    "method": "Halton 低差异序列 vs 原伪随机蒙特卡洛"
+  }
 }

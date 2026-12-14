@@ -1,0 +1,41 @@
+{
+  "_note": "占位默认，非一手来源；落地须替换为 IEA/IRENA/企业白皮书并登记 sources.tier。",
+  "elec_price_eur_per_MWh": {
+    "min": 20,
+    "max": 80,
+    "base": 40
+  },
+  "efuel_eff_kWh_per_kg": {
+    "min": 10,
+    "max": 16,
+    "base": 13
+  },
+  "electrolyzer_capex_eur_per_kW": {
+    "min": 400,
+    "max": 1200,
+    "base": 700
+  },
+  "stack_life_h": {
+    "min": 40000,
+    "max": 80000,
+    "base": 60000
+  },
+  "capacity_factor": {
+    "min": 0.3,
+    "max": 0.6,
+    "base": 0.45
+  },
+  "fixed_opex_frac_of_capex": 0.03,
+  "co2_cost_eur_per_t": {
+    "min": 0,
+    "max": 120,
+    "base": 50
+  },
+  "co2_per_kg_fuel_t": 3.0,
+  "plant_life_y": 20,
+  "discount_rate": 0.08,
+  "baseline_fossil_jet_eur_per_kg": 0.5,
+  "baseline_biojet_eur_per_kg": 1.5,
+  "seed": 20261214,
+  "n_monte": 5000
+}
